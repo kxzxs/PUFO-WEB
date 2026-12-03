@@ -1,0 +1,86 @@
+:root {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #182434;
+  background: #fff;
+  font-synthesis: none;
+  line-height: 1.65;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.hero {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: clamp(72px, 14vh, 160px) 0 72px;
+  text-align: center;
+}
+h1 {
+  max-width: 1080px;
+  margin: 0 auto 32px;
+  font-size: clamp(2rem, 3.5vw, 2.9rem);
+  font-weight: 750;
+  letter-spacing: -.035em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+.accent, .authors { color: #165ca7; }
+.title-tail { display: block; }
+sup { font-size: .68em; vertical-align: super; margin-left: 2px; }
+.authors {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin: 0 auto 18px;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+.authors span { white-space: nowrap; }
+.affiliations {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 20px;
+  max-width: 950px;
+  margin: auto;
+  color: #5d6b7d;
+  font-size: .9rem;
+}
+.correspondence { margin: 14px 0 26px; color: #5d6b7d; font-size: .875rem; }
+.paper-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 9px 20px;
+  border: 1px solid #dce4ed;
+  border-radius: 24px;
+  background: #f6f8fb;
+  color: #5d6b7d;
+  font: 600 .9rem/1.65 Inter, "Segoe UI", Arial, sans-serif;
+  opacity: 1;
+  cursor: default;
+}
+.paper-button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.button-detail { padding-left: 9px; border-left: 1px solid #dce4ed; font-size: .875rem; }
+.availability { max-width: 620px; margin: 22px auto 0; color: #5d6b7d; font-size: 1rem; }
+@media (max-width: 900px) {
+  .title-tail { display: inline; }
+  .authors { font-size: 1rem; }
+}
+@media (max-width: 600px) {
+  .hero { width: calc(100% - 32px); padding: 48px 0; }
+  h1 { font-size: 2rem; line-height: 1.2; margin-bottom: 28px; }
+  .authors { gap: 6px 15px; font-size: 1rem; }
+  .affiliations { display: block; font-size: .875rem; }
+  .affiliations span { display: block; margin-bottom: 6px; }
+  .availability { margin-top: 20px; }
+}
