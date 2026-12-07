@@ -4,36 +4,131 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PUFO: Proximal Utility-Guided Flow Optimization for High-Speed Visual Interception</title>
-  <meta name="description" content="Project page for PUFO: Proximal Utility-Guided Flow Optimization for High-Speed Visual Interception. Paper and project materials coming soon.">
+  <meta name="description" content="PUFO learns flow-based policies for high-speed visual interception, with zero-shot outdoor flight experiments against ground and aerial balloon targets.">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="PUFO: Proximal Utility-Guided Flow Optimization for High-Speed Visual Interception">
-  <meta property="og:description" content="Paper and project materials will be available after the arXiv announcement.">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <meta property="og:title" content="PUFO: High-Speed Visual Interception">
+  <meta property="og:description" content="Proximal Utility-Guided Flow Optimization. From simulation to outdoor flight with onboard monocular vision.">
+  <link rel="icon" href="assets/favicon.svg?v=drone" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261207-video-controls">
+  <script src="script.js?v=20261207-video-controls" defer></script>
 </head>
 <body>
-  <main class="hero" aria-labelledby="paper-title">
-    <h1 id="paper-title"><span class="accent">PUFO:</span> Proximal Utility-Guided Flow Optimization <span class="title-tail">for High-Speed Visual Interception</span></h1>
-    <div class="authors">
-      <span>Zhongkai Chen<sup>1</sup></span>
-      <span>Xiaojia Xiang<sup>1</sup></span>
-      <span>Jiali Liu<sup>1</sup></span>
-      <span>Chao Yan<sup>2,†</sup></span>
-      <span>Han Zhou<sup>1,†</sup></span>
-      <span>Jie Jiang<sup>3</sup></span>
-    </div>
-    <div class="affiliations">
-      <span><sup>1</sup> National University of Defense Technology</span>
-      <span><sup>2</sup> Nanjing University of Aeronautics and Astronautics</span>
-      <span><sup>3</sup> China Academy of Launch Vehicle Technology</span>
-    </div>
-    <p class="correspondence">† Corresponding authors</p>
-    <button class="paper-button" type="button" disabled aria-label="Paper will be available on arXiv after publication">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zm0 0v6h6M8 13h8M8 17h6"/></svg>
-      Paper <span class="button-detail">Coming soon</span>
-    </button>
-    <p class="availability">Paper and project materials will be available after the arXiv announcement.</p>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="wordmark" href="#top">PUFO<span class="wordmark-dot">.</span></a>
+      <div class="nav-links">
+        <a href="#abstract">Abstract</a>
+        <a href="#method">Method</a>
+        <a href="#experiments">Outdoor Experiments</a>
+        <a href="#citation">Citation</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero container" id="top" aria-labelledby="paper-title">
+      <h1 id="paper-title"><span class="accent">PUFO:</span> Proximal Utility-Guided Flow Optimization <span class="title-tail">for High-Speed Visual Interception</span></h1>
+      <div class="authors">
+        <span>Zhongkai Chen<sup>1</sup></span>
+        <span>Xiaojia Xiang<sup>1</sup></span>
+        <span>Jiali Liu<sup>1</sup></span>
+        <span>Chao Yan<sup>2,†</sup></span>
+        <span>Han Zhou<sup>1,†</sup></span>
+        <span>Jie Jiang<sup>3</sup></span>
+      </div>
+      <div class="affiliations">
+        <span><sup>1</sup> National University of Defense Technology</span>
+        <span><sup>2</sup> Nanjing University of Aeronautics and Astronautics</span>
+        <span><sup>3</sup> China Academy of Launch Vehicle Technology</span>
+      </div>
+      <p class="correspondence">† Corresponding authors</p>
+      <div class="resource-links">
+        <a class="button" href="https://arxiv.org/abs/2612.06760" target="_blank" rel="noopener" aria-label="Read the paper on arXiv">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zm0 0v6h6M8 13h8M8 17h6"/></svg>
+          Paper <span class="button-detail">arXiv</span>
+        </a>
+        <a class="button button-primary" href="#experiments">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg>
+          Outdoor Experiments
+        </a>
+        <a class="button" href="#method">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="6" rx="1"/><rect x="2" y="16" width="7" height="5" rx="1"/><rect x="15" y="16" width="7" height="5" rx="1"/><path d="M12 9v4H5v3m7-3h7v3"/></svg>
+          Method
+        </a>
+      </div>
+    </section>
+
+    <section class="section soft-section" id="abstract" aria-labelledby="abstract-title">
+      <div class="container prose">
+        <div class="section-heading centered"><h2 id="abstract-title">Abstract</h2></div>
+        <p>Autonomous high-speed interception with aerial robots is vital for security-critical applications. However, achieving fast and reliable interception with onboard monocular vision remains challenging, as it requires coordinating perception and high-speed control under partial observability and target uncertainty. In this article, we propose <strong>Proximal Utility-Guided Flow Optimization (PUFO)</strong>, a flow-based online reinforcement learning framework for high-speed visual interception. PUFO models the action distribution using a conditional continuous normalizing flow that transforms Gaussian noise into actions conditioned on onboard observations, and updates the policy through a velocity-field proximal surrogate. To further shape the flow policy toward desirable behavior, we introduce a utility-guided matching mechanism to prioritize actions sampled from a reference policy using a utility critic and a behavioral proximity penalty. This mechanism guides policy improvement during training without adding deployment overhead. Extensive simulations demonstrate that PUFO outperforms state-of-the-art baselines in interception success, efficiency, and generalization under both in-distribution and out-of-distribution target motions. Outdoor flight experiments further validate zero-shot deployment on a physical quadrotor against moving ground and aerial targets, including interception of a cruising aerial target at <strong>17.63 m/s</strong>.</p>
+      </div>
+    </section>
+
+    <section class="section container" id="method" aria-labelledby="method-title">
+      <div class="section-heading centered"><h2 id="method-title">Method Overview</h2></div>
+      <figure class="paper-figure">
+        <a href="assets/images/method-overview.png" target="_blank" rel="noopener" aria-label="Open the PUFO method overview at full resolution">
+          <img src="assets/images/method-overview.png" width="2400" height="1416" loading="lazy" alt="PUFO framework: a conditional flow generates actions; proximal optimization and utility-guided matching train the policy; onboard observations drive the deployed flow policy.">
+        </a>
+        <figcaption id="method-caption">Overview of the proposed Proximal Utility-Guided Flow Optimization (PUFO) framework. In the flow-based policy representation, a conditional continuous normalizing flow (CNF) transforms Gaussian noise into actions by integrating a velocity field. During training, proximal flow policy optimization combines a velocity-field surrogate with a utility-guided matching objective, where utility estimates and behavioral proximity determine the weights assigned to actions sampled from a reference policy, while system identification, asynchronous perception modeling, and domain randomization support sim-to-real (S2R) transfer. During deployment, target detections from YOLOv11n with tracking and onboard proprioceptive observations are fed to the trained flow-based policy to directly generate collective thrust and body-rate (CTBR)&nbsp;commands.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section experiments container" id="experiments" aria-labelledby="experiments-title">
+      <div class="section-heading centered compact">
+        <h2 id="experiments-title">Outdoor Flight Experiments</h2>
+      </div>
+      <div class="experiment-switcher" role="group" aria-label="Select an experiment" hidden>
+        <button type="button" data-experiment="ground" aria-pressed="false" aria-controls="ground-panel">Moving ground target</button>
+        <button type="button" data-experiment="stationary" aria-pressed="false" aria-controls="stationary-panel">Stationary aerial target</button>
+        <button type="button" data-experiment="cruising" aria-pressed="true" aria-controls="cruising-panel">Cruising aerial target</button>
+      </div>
+      <figure class="experiment-panel" id="ground-panel" data-experiment-panel="ground">
+        <figcaption id="ground-caption"><strong>Moving ground target.</strong> The quadrotor intercepts a balloon carried by a ground vehicle moving at approximately 1.5 m/s. The interceptor reaches <strong>11.74 m/s</strong> at interception, under a 12 m/s flight-speed limit.</figcaption>
+        <video id="ground-video" controls muted loop playsinline preload="none" poster="assets/images/ground-poster.jpg" width="1920" height="960" aria-label="Outdoor interception of a moving ground balloon target" aria-describedby="ground-caption">
+          <source src="assets/videos/01_moving_ground_target.mp4?v=4-hold075" type="video/mp4">
+          Your browser does not support embedded video. <a href="assets/videos/01_moving_ground_target.mp4?v=4-hold075">Download the ground experiment.</a>
+        </video>
+      </figure>
+      <figure class="experiment-panel" id="stationary-panel" data-experiment-panel="stationary">
+        <figcaption id="stationary-caption"><strong>Stationary aerial target.</strong> The quadrotor accelerates toward a suspended balloon, reaching <strong>17.47 m/s</strong> at interception. The aerial experiments were conducted under outdoor wind disturbances of 3.4–7.9 m/s.</figcaption>
+        <video id="stationary-video" controls muted loop playsinline preload="none" poster="assets/images/stationary-poster.jpg" width="1920" height="960" aria-label="Outdoor interception of a stationary aerial balloon target" aria-describedby="stationary-caption">
+          <source src="assets/videos/02_stationary_aerial_target.mp4?v=4-hold075" type="video/mp4">
+          Your browser does not support embedded video. <a href="assets/videos/02_stationary_aerial_target.mp4?v=4-hold075">Download the stationary aerial experiment.</a>
+        </video>
+      </figure>
+      <figure class="experiment-panel" id="cruising-panel" data-experiment-panel="cruising">
+        <figcaption id="cruising-caption"><strong>Cruising aerial target.</strong> The quadrotor maintains target visibility while closing on a balloon carried by a drone moving at approximately 4 m/s, reaching <strong>17.63 m/s</strong> at interception.</figcaption>
+        <video id="cruising-video" controls muted loop playsinline preload="none" poster="assets/images/cruising-poster.jpg" width="1920" height="960" aria-label="Outdoor interception of a cruising aerial balloon target" aria-describedby="cruising-caption">
+          <source src="assets/videos/03_cruising_aerial_target.mp4?v=4-hold075" type="video/mp4">
+          Your browser does not support embedded video. <a href="assets/videos/03_cruising_aerial_target.mp4?v=4-hold075">Download the cruising aerial experiment.</a>
+        </video>
+      </figure>
+    </section>
+
+    <section class="section soft-section" id="citation" aria-labelledby="citation-title">
+      <div class="container prose">
+        <div class="citation-heading"><h2 id="citation-title">Citation</h2><button class="button copy-button" type="button" id="copy-citation" hidden>Copy BibTeX</button></div>
+        <p class="citation-note">arXiv preprint, 2026. <a href="https://arxiv.org/abs/2612.06760" target="_blank" rel="noopener">arXiv:2612.06760 [cs.RO]</a></p>
+        <pre class="citation-block"><code id="bibtex">@misc{chen2026pufoproximalutilityguidedflow,
+  title         = {PUFO: Proximal Utility-Guided Flow Optimization for High-Speed Visual Interception},
+  author        = {Zhongkai Chen and Xiaojia Xiang and Jiali Liu and Chao Yan and Han Zhou and Jie Jiang},
+  year          = {2026},
+  eprint        = {2612.06760},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.06760},
+}</code></pre>
+        <p class="copy-status" id="copy-status" aria-live="polite"></p>
+      </div>
+    </section>
   </main>
+  <footer class="container footer">
+    <div><a class="wordmark" href="#top">PUFO<span class="wordmark-dot">.</span></a><p>Proximal Utility-Guided Flow Optimization</p></div>
+    <a href="mailto:chenzhongkai@nudt.edu.cn">Contact: Zhongkai Chen</a>
+  </footer>
 </body>
 </html>
